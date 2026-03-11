@@ -1,0 +1,10 @@
+# Local build outputs
+clients/**/bin/
+*.test
+
+# Coverage outputs
+coverage.out
+.coverprofile
+
+/.idea/
+**/tests/

@@ -1,0 +1,37 @@
+package restapi
+
+import "github.com/weex-labs/weex-connector-go/clients/common"
+
+var Operations = map[string]common.Operation{
+	"cancelBatchOrders":           {Method: "DELETE", Path: "/api/v3/order/batch", Service: "Trade", Auth: true, QueryFields: []string{}, BodyFields: []string{"symbol", "orderIds", "origClientOrderIds"}},
+	"cancelOpenOrders":            {Method: "DELETE", Path: "/api/v3/openOrders", Service: "Trade", Auth: true, QueryFields: []string{"symbol"}, BodyFields: []string{}},
+	"cancelOrder":                 {Method: "DELETE", Path: "/api/v3/order", Service: "Trade", Auth: true, QueryFields: []string{"symbol", "orderId", "origClientOrderId"}, BodyFields: []string{}},
+	"getAccountBalance":           {Method: "GET", Path: "/api/v3/account/", Service: "Account", Auth: true, QueryFields: []string{}, BodyFields: []string{}},
+	"getAffiliateAssets":          {Method: "GET", Path: "/api/v3/agency/getAssert", Service: "Rebate", Auth: true, QueryFields: []string{"userId", "startTime", "endTime"}, BodyFields: []string{}},
+	"getAffiliateCommission":      {Method: "GET", Path: "/api/v3/rebate/affiliate/getAffiliateCommission", Service: "Rebate", Auth: true, QueryFields: []string{"uid", "startTime", "endTime", "coin", "productType", "page", "pageSize"}, BodyFields: []string{}},
+	"getAffiliateDealData":        {Method: "GET", Path: "/api/v3/agency/getDealData", Service: "Rebate", Auth: true, QueryFields: []string{"userIds", "startTime", "endTime"}, BodyFields: []string{}},
+	"getAffiliateUIDs":            {Method: "GET", Path: "/api/v3/rebate/affiliate/getAffiliateUIDs", Service: "Rebate", Auth: true, QueryFields: []string{"uid", "startTime", "endTime", "page", "pageSize"}, BodyFields: []string{}},
+	"getAllOrders":                {Method: "GET", Path: "/api/v3/allOrders", Service: "Trade", Auth: true, QueryFields: []string{"symbol", "startTime", "endTime", "limit", "page"}, BodyFields: []string{}},
+	"getBillRecords":              {Method: "POST", Path: "/api/v3/account/bills", Service: "Account", Auth: true, QueryFields: []string{}, BodyFields: []string{"coinId", "bizType", "after", "before", "limit"}},
+	"getBookTicker":               {Method: "GET", Path: "/api/v3/market/ticker/bookTicker", Service: "Market", Auth: false, QueryFields: []string{"symbol", "symbols"}, BodyFields: []string{}},
+	"getChannelUserTradeAndAsset": {Method: "GET", Path: "/api/v3/rebate/affiliate/getChannelUserTradeAndAsset", Service: "Rebate", Auth: true, QueryFields: []string{"uid", "startTime", "endTime", "page", "pageSize"}, BodyFields: []string{}},
+	"getCoins":                    {Method: "GET", Path: "/api/v3/coins", Service: "General", Auth: false, QueryFields: []string{}, BodyFields: []string{}},
+	"getDepth":                    {Method: "GET", Path: "/api/v3/market/depth", Service: "Market", Auth: false, QueryFields: []string{"symbol", "limit"}, BodyFields: []string{}},
+	"getExchangeInfo":             {Method: "GET", Path: "/api/v3/exchangeInfo", Service: "General", Auth: false, QueryFields: []string{"symbol", "symbols", "symbolStatus"}, BodyFields: []string{}},
+	"getFundingBillRecords":       {Method: "POST", Path: "/api/v3/account/fundingBills", Service: "Account", Auth: true, QueryFields: []string{}, BodyFields: []string{"coinId", "bizType", "startTime", "endTime", "pageIndex", "pageSize"}},
+	"getInternalWithdrawalStatus": {Method: "GET", Path: "/api/v3/rebate/affiliate/getInternalWithdrawalStatus", Service: "Rebate", Auth: true, QueryFields: []string{"withdrawID", "coin", "startTime", "endTime", "fromAccountType", "toAccountType", "page", "pageSize"}, BodyFields: []string{}},
+	"getKlines":                   {Method: "GET", Path: "/api/v3/market/klines", Service: "Market", Auth: false, QueryFields: []string{"symbol", "interval"}, BodyFields: []string{}},
+	"getMyTrades":                 {Method: "GET", Path: "/api/v3/myTrades", Service: "Trade", Auth: true, QueryFields: []string{"symbol", "orderId", "startTime", "endTime", "limit"}, BodyFields: []string{}},
+	"getOpenOrders":               {Method: "GET", Path: "/api/v3/openOrders", Service: "Trade", Auth: true, QueryFields: []string{"symbol"}, BodyFields: []string{}},
+	"getOrder":                    {Method: "GET", Path: "/api/v3/order", Service: "Trade", Auth: true, QueryFields: []string{"orderId", "origClientOrderId"}, BodyFields: []string{}},
+	"getRecentTrades":             {Method: "GET", Path: "/api/v3/market/trades", Service: "Market", Auth: false, QueryFields: []string{"symbol", "limit"}, BodyFields: []string{}},
+	"getServerTime":               {Method: "GET", Path: "/api/v3/time", Service: "General", Auth: false, QueryFields: []string{}, BodyFields: []string{}},
+	"getTicker24Hr":               {Method: "GET", Path: "/api/v3/market/ticker/24hr", Service: "Market", Auth: false, QueryFields: []string{"symbol", "symbols"}, BodyFields: []string{}},
+	"getTickerPrice":              {Method: "GET", Path: "/api/v3/market/ticker/price", Service: "Market", Auth: false, QueryFields: []string{"symbol", "symbols"}, BodyFields: []string{}},
+	"getTransferRecords":          {Method: "GET", Path: "/api/v3/account/transferRecords", Service: "Account", Auth: true, QueryFields: []string{"coinId", "fromType", "limit", "after", "before"}, BodyFields: []string{}},
+	"internalWithdrawal":          {Method: "POST", Path: "/api/v3/rebate/affiliate/internalWithdrawal", Service: "Rebate", Auth: true, QueryFields: []string{}, BodyFields: []string{"toUserId", "coin", "amount", "fromAccountType", "toAccountType"}},
+	"ping":                        {Method: "GET", Path: "/api/v3/ping", Service: "General", Auth: false, QueryFields: []string{}, BodyFields: []string{}},
+	"placeOrder":                  {Method: "POST", Path: "/api/v3/order", Service: "Trade", Auth: true, QueryFields: []string{}, BodyFields: []string{"symbol", "side", "type", "timeInForce", "quantity", "price", "newClientOrderId"}},
+	"querySubChannelTransactions": {Method: "POST", Path: "/api/v3/rebate/affiliate/querySubChannelTransactions", Service: "Rebate", Auth: true, QueryFields: []string{}, BodyFields: []string{"subUid", "startTime", "endTime", "productType", "pageNum", "pageSize"}},
+	"verifyReferrals":             {Method: "GET", Path: "/api/v3/agency/verifyReferrals", Service: "Rebate", Auth: true, QueryFields: []string{"userIds"}, BodyFields: []string{}},
+}
