@@ -19,6 +19,7 @@ type BaseWebSocketClient struct {
 	headersFactory HeadersFactory
 	conn           *websocket.Conn
 	subscriptions  map[string]struct{}
+	requestID      int64
 	mu             sync.Mutex
 }
 
@@ -66,11 +67,18 @@ func (client *BaseWebSocketClient) Reconnect() error {
 	}
 	sort.Strings(channels)
 	for _, channel := range channels {
-		if err := client.SendJSON(map[string]any{"event": "subscribe", "channel": channel}); err != nil {
+		if err := client.SendJSON(map[string]any{"method": "SUBSCRIBE", "params": []string{channel}, "id": client.NextRequestID()}); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func (client *BaseWebSocketClient) NextRequestID() int64 {
+	client.mu.Lock()
+	defer client.mu.Unlock()
+	client.requestID++
+	return client.requestID
 }
 
 func (client *BaseWebSocketClient) SendJSON(payload map[string]any) error {
@@ -131,14 +139,14 @@ func (client *BaseWebSocketClient) Receive() (any, error) {
 	parsed := parseResponseBody(string(raw))
 	if payload, ok := parsed.(map[string]any); ok {
 		if event, ok := payload["event"].(string); ok && event == "ping" && payload["time"] != nil {
-			_ = client.SendJSON(map[string]any{"event": "pong", "time": payload["time"]})
+			_ = client.SendJSON(map[string]any{"method": "PONG", "id": int64(1)})
 		}
 	}
 	return parsed, nil
 }
 
 func (client *BaseWebSocketClient) SubscribeChannel(channel string) error {
-	if err := client.SendJSON(map[string]any{"event": "subscribe", "channel": channel}); err != nil {
+	if err := client.SendJSON(map[string]any{"method": "SUBSCRIBE", "params": []string{channel}, "id": client.NextRequestID()}); err != nil {
 		return err
 	}
 	client.subscriptions[channel] = struct{}{}
@@ -146,7 +154,7 @@ func (client *BaseWebSocketClient) SubscribeChannel(channel string) error {
 }
 
 func (client *BaseWebSocketClient) UnsubscribeChannel(channel string) error {
-	if err := client.SendJSON(map[string]any{"event": "unsubscribe", "channel": channel}); err != nil {
+	if err := client.SendJSON(map[string]any{"method": "UNSUBSCRIBE", "params": []string{channel}, "id": client.NextRequestID()}); err != nil {
 		return err
 	}
 	delete(client.subscriptions, channel)

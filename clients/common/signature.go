@@ -142,7 +142,7 @@ func SignRest(secret string, timestamp string, method string, requestPath string
 func SignWebSocketPrivate(secret string, timestamp string, requestPath string) (string, error) {
 	path := requestPath
 	if strings.TrimSpace(path) == "" {
-		path = "/v2/ws/private"
+		path = "/v3/ws/private"
 	}
 	return SignMessage(secret, timestamp+path)
 }

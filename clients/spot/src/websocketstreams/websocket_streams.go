@@ -31,17 +31,21 @@ func (api *SpotWebsocketStreams) Receive() (any, error) { return api.client.Rece
 func (api *SpotWebsocketStreams) Close()                { api.client.Close() }
 
 func (api *SpotWebsocketStreams) SubscribeTicker(symbol string) error {
-	return api.Subscribe("ticker." + symbol)
+	return api.Subscribe(symbol + "@ticker")
+}
+
+func (api *SpotWebsocketStreams) SubscribeBookTicker(symbol string) error {
+	return api.Subscribe(symbol + "@bookTicker")
 }
 
 func (api *SpotWebsocketStreams) SubscribeTrades(symbol string) error {
-	return api.Subscribe("trades." + symbol)
+	return api.Subscribe(symbol + "@trade")
 }
 
 func (api *SpotWebsocketStreams) SubscribeDepth(symbol string, level int) error {
-	return api.Subscribe(fmt.Sprintf("depth.%s.%d", symbol, level))
+	return api.Subscribe(fmt.Sprintf("%s@depth%d", symbol, level))
 }
 
 func (api *SpotWebsocketStreams) SubscribeKline(symbol string, interval string, priceType string) error {
-	return api.Subscribe(fmt.Sprintf("kline.%s.%s.%s", priceType, symbol, interval))
+	return api.Subscribe(fmt.Sprintf("%s@kline_%s_%s", symbol, interval, priceType))
 }

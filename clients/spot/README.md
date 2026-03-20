@@ -229,7 +229,7 @@ export WEEX_WS_PRIVATE_URL=wss://<spot-staging-private-websocket-endpoint>
 
 ### Websocket Streams
 
-The Websocket Streams module provides public market data subscriptions for ticker, depth, trade, and kline-style channels. Use the [`websocketstreams`](./src/websocketstreams/websocket_streams.go) module to interact with these endpoints.
+The Websocket Streams module provides public market data subscriptions for book ticker, ticker, depth, trade, and kline-style channels. Use the [`websocketstreams`](./src/websocketstreams/websocket_streams.go) module to interact with these endpoints.
 
 ```go
 package main
@@ -245,7 +245,7 @@ func main() {
 	if err := client.WebsocketStreams.Connect(); err != nil {
 		panic(err)
 	}
-	if err := client.WebsocketStreams.SubscribeTicker("BTCUSDT"); err != nil {
+	if err := client.WebsocketStreams.SubscribeBookTicker("BTCUSDT"); err != nil {
 		panic(err)
 	}
 

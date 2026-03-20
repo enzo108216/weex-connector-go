@@ -11,7 +11,7 @@ func main() {
 	if err := client.WebsocketStreams.Connect(); err != nil {
 		panic(err)
 	}
-	if err := client.WebsocketStreams.SubscribeTicker("BTCUSDT"); err != nil {
+	if err := client.WebsocketStreams.SubscribeBookTicker("BTCUSDT"); err != nil {
 		panic(err)
 	}
 	payload, err := client.WebsocketStreams.Receive()

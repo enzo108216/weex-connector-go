@@ -31,17 +31,17 @@ func (api *ContractWebsocketStreams) Receive() (any, error) { return api.client.
 func (api *ContractWebsocketStreams) Close()                { api.client.Close() }
 
 func (api *ContractWebsocketStreams) SubscribeTicker(contractID string) error {
-	return api.Subscribe("ticker." + contractID)
+	return api.Subscribe(contractID + "@ticker")
 }
 
 func (api *ContractWebsocketStreams) SubscribeTrades(contractID string) error {
-	return api.Subscribe("trades." + contractID)
+	return api.Subscribe(contractID + "@trade")
 }
 
 func (api *ContractWebsocketStreams) SubscribeDepth(contractID string, level int) error {
-	return api.Subscribe(fmt.Sprintf("depth.%s.%d", contractID, level))
+	return api.Subscribe(fmt.Sprintf("%s@depth%d", contractID, level))
 }
 
 func (api *ContractWebsocketStreams) SubscribeKline(contractID string, interval string, priceType string) error {
-	return api.Subscribe(fmt.Sprintf("kline.%s.%s.%s", priceType, contractID, interval))
+	return api.Subscribe(fmt.Sprintf("%s@kline_%s_%s", contractID, interval, priceType))
 }

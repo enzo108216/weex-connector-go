@@ -17,7 +17,7 @@ func (api *SpotWebsocketAPI) headers() (map[string]string, error) {
 	headers := map[string]string{"User-Agent": api.configuration.UserAgent}
 	if api.configuration.APIKey != "" && api.configuration.APISecret != "" && api.configuration.Passphrase != "" {
 		timestamp := common.MakeTimestamp()
-		signature, err := common.SignWebSocketPrivate(api.configuration.APISecret, timestamp, "/v2/ws/private")
+		signature, err := common.SignWebSocketPrivate(api.configuration.APISecret, timestamp, "/v3/ws/private")
 		if err != nil {
 			return nil, err
 		}

@@ -12,8 +12,8 @@ import (
 
 const (
 	RESTAPIProdURL   = "https://api-contract.weex.com"
-	WSAPIProdURL     = "wss://ws-contract.weex.com/v2/ws/private"
-	WSStreamsProdURL = "wss://ws-contract.weex.com/v2/ws/public"
+	WSAPIProdURL     = "wss://ws-contract.weex.com/v3/ws/private"
+	WSStreamsProdURL = "wss://ws-contract.weex.com/v3/ws/public"
 	VERSION          = "0.1.0"
 )
 
